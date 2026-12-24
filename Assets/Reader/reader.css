@@ -24,6 +24,7 @@
     --reader-title-margin-bottom: 20px;
     --reader-text-indent: 0;
     --reader-content-width: 100%;
+    --reader-content-margin: 1%;
     --reader-bg: transparent;
     --reader-color: #333333;
     --reader-title-color: #222222;
@@ -51,6 +52,7 @@ body {
     height: 100%;
     overflow-x: hidden;
     overflow-y: auto;
+    overflow-anchor: none;
     scrollbar-width: none;
     -ms-overflow-style: none;
 }
@@ -98,11 +100,46 @@ body {
     width: 100%;
     max-width: var(--reader-content-width);
     margin: 0;
-    padding: 12px 1% 24px;
+    padding: 12px var(--reader-content-margin) calc(24px + var(--reader-end-overscroll, 0px));
+}
+
+.reader-content.continuous {
+    padding: 0;
+}
+
+.reader-chapter {
+    padding: 12px var(--reader-content-margin) 24px;
 }
 
 #reader-root.hidden {
     display: none;
+}
+
+#reader-root.staging {
+    opacity: 0.001;
+    pointer-events: none;
+    will-change: opacity;
+}
+
+.reader-content.hidden {
+    display: none;
+}
+
+.epub-continuous {
+    display: none;
+    width: 100%;
+}
+
+.epub-continuous.visible {
+    display: block;
+}
+
+.epub-continuous iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
 }
 
 .epub-frame {
@@ -117,6 +154,13 @@ body {
 
 .epub-frame.visible {
     display: block;
+}
+
+.epub-frame.staging {
+    display: block;
+    opacity: 0.001;
+    pointer-events: none;
+    will-change: opacity;
 }
 
 .reader-error {

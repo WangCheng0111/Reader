@@ -12,6 +12,8 @@ public partial class SettingsViewModel : ObservableObject
     private const string BodyFontSizeKey = "ReaderBodyFontSize";
     private const string TitleFontSizeKey = "ReaderTitleFontSize";
     private const string FontFamilyKey = "ReaderFontFamily";
+    private const string ContentHorizontalMarginKey = "ReaderContentHorizontalMargin";
+    private const string ContinuousReadingKey = "ReaderContinuousReading";
     private const string DefaultFontSource = "ms-appx:///Fonts/HarmonyOS_SansSC_Regular.ttf#HarmonyOS Sans SC";
 
     private readonly LocalizationService _loc = LocalizationService.Instance;
@@ -23,6 +25,8 @@ public partial class SettingsViewModel : ObservableObject
     public string BodyFontSizeLabel => _loc["Settings.BodyFontSize"];
     public string TitleFontSizeLabel => _loc["Settings.TitleFontSize"];
     public string FontFamilyLabel => _loc["Settings.FontFamily"];
+    public string ContentMarginLabel => _loc["Settings.ContentMargin"];
+    public string ContinuousReadingLabel => _loc["Settings.ContinuousReading"];
 
     public ObservableCollection<LanguageOption> LanguageOptions { get; } = new();
     public ObservableCollection<FontOption> FontOptions { get; } = new();
@@ -38,6 +42,12 @@ public partial class SettingsViewModel : ObservableObject
 
     [ObservableProperty]
     public partial FontOption? SelectedFont { get; set; }
+
+    [ObservableProperty]
+    public partial double ContentHorizontalMargin { get; set; } = 1;
+
+    [ObservableProperty]
+    public partial bool IsContinuousReadingEnabled { get; set; }
 
     public string FontFamilySource => SelectedFont?.Source ?? DefaultFontSource;
 
@@ -58,6 +68,8 @@ public partial class SettingsViewModel : ObservableObject
         SelectedCategory = Categories[0];
         BodyFontSize = LoadSetting(BodyFontSizeKey, 15);
         TitleFontSize = LoadSetting(TitleFontSizeKey, 19);
+        ContentHorizontalMargin = LoadSetting(ContentHorizontalMarginKey, 1);
+        IsContinuousReadingEnabled = LoadBoolSetting(ContinuousReadingKey, false);
 
         FontOptions.Add(new FontOption("ms-appx:///Fonts/HarmonyOS_SansSC_Regular.ttf#HarmonyOS Sans SC", "HarmonyOS Sans SC"));
         FontOptions.Add(new FontOption("Microsoft YaHei", "微软雅黑"));
@@ -75,6 +87,8 @@ public partial class SettingsViewModel : ObservableObject
             OnPropertyChanged(nameof(BodyFontSizeLabel));
             OnPropertyChanged(nameof(TitleFontSizeLabel));
             OnPropertyChanged(nameof(FontFamilyLabel));
+            OnPropertyChanged(nameof(ContentMarginLabel));
+            OnPropertyChanged(nameof(ContinuousReadingLabel));
             foreach (var c in Categories)
             {
                 c.RefreshName();
@@ -97,6 +111,16 @@ public partial class SettingsViewModel : ObservableObject
     partial void OnTitleFontSizeChanged(double value)
     {
         SaveSetting(TitleFontSizeKey, value);
+    }
+
+    partial void OnContentHorizontalMarginChanged(double value)
+    {
+        SaveSetting(ContentHorizontalMarginKey, value);
+    }
+
+    partial void OnIsContinuousReadingEnabledChanged(bool value)
+    {
+        SaveBoolSetting(ContinuousReadingKey, value);
     }
 
     partial void OnSelectedFontChanged(FontOption? value)
@@ -136,6 +160,28 @@ public partial class SettingsViewModel : ObservableObject
     }
 
     private static void SaveSetting(string key, double value)
+    {
+        try
+        {
+            ApplicationData.Current.LocalSettings.Values[key] = value;
+        }
+        catch { }
+    }
+
+    private static bool LoadBoolSetting(string key, bool fallback)
+    {
+        try
+        {
+            if (ApplicationData.Current.LocalSettings.Values.TryGetValue(key, out var value) && value is bool b)
+            {
+                return b;
+            }
+        }
+        catch { }
+        return fallback;
+    }
+
+    private static void SaveBoolSetting(string key, bool value)
     {
         try
         {

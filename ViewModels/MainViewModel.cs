@@ -64,6 +64,8 @@ public partial class MainViewModel : ObservableObject
     public ObservableCollection<Book> Books => BookLibrary.Instance.Books;
 
     private List<BookChapter> _allChapters = new();
+    private bool _nextChapterStartsAtEnd;
+    private bool _currentChapterStartsAtEnd;
 
     public MainViewModel()
     {
@@ -142,18 +144,126 @@ public partial class MainViewModel : ObservableObject
         {
             if (index != book.CurrentChapterIndex)
             {
+                var startAtEnd = _nextChapterStartsAtEnd;
                 book.CurrentChapterIndex = index;
                 book.CurrentParagraphIndex = 0;
                 book.CurrentTxtParagraphOffset = null;
-                book.CurrentEpubScrollRatio = 0;
+                book.CurrentEpubScrollRatio = startAtEnd ? 1 : 0;
                 book.CurrentEpubAnchorPath = "";
                 book.CurrentEpubAnchorOffset = 0;
+                _currentChapterStartsAtEnd = startAtEnd;
                 CurrentParagraphIndex = 0;
                 BookLibrary.Instance.SaveDebounced();
             }
+            else
+            {
+                _currentChapterStartsAtEnd = false;
+            }
+            _nextChapterStartsAtEnd = false;
             OnPropertyChanged(nameof(ChapterPositionText));
             OnPropertyChanged(nameof(ReadingPercentText));
         }
+    }
+
+    public bool TryNavigateAdjacentChapter(int direction)
+    {
+        if (direction != 1 && direction != -1)
+        {
+            return false;
+        }
+
+        var book = BookLibrary.Instance.CurrentBook;
+        if (book == null || book.Chapters.Count == 0)
+        {
+            return false;
+        }
+
+        var currentIndex = Math.Clamp(book.CurrentChapterIndex, 0, book.Chapters.Count - 1);
+        var targetIndex = currentIndex + direction;
+        if (targetIndex < 0 || targetIndex >= book.Chapters.Count)
+        {
+            return false;
+        }
+
+        var target = book.Chapters[targetIndex];
+        _nextChapterStartsAtEnd = direction < 0;
+        SetProgrammaticSelectedChapter(target);
+        _nextChapterStartsAtEnd = false;
+        return true;
+    }
+
+    public void SyncContinuousTxtLocation(int chapterIndex, int paragraphIndex, double? paragraphOffset)
+    {
+        var book = BookLibrary.Instance.CurrentBook;
+        if (book == null || book.Chapters.Count == 0 || book.Format != BookFormat.Txt)
+        {
+            return;
+        }
+
+        var clampedChapter = Math.Clamp(chapterIndex, 0, book.Chapters.Count - 1);
+        var clampedParagraph = Math.Max(0, paragraphIndex);
+        var chapterChanged = book.CurrentChapterIndex != clampedChapter;
+        book.CurrentChapterIndex = clampedChapter;
+        book.CurrentParagraphIndex = clampedParagraph;
+        book.CurrentTxtParagraphOffset = paragraphOffset;
+        if (chapterChanged)
+        {
+            var paragraphs = Services.TxtParser.ReadChapterParagraphs(book, clampedChapter);
+            Paragraphs.Clear();
+            foreach (var paragraph in paragraphs)
+            {
+                Paragraphs.Add(paragraph);
+            }
+        }
+        CurrentParagraphIndex = clampedParagraph;
+        SetProgrammaticSelectedChapter(book.Chapters[clampedChapter]);
+        OnPropertyChanged(nameof(ChapterPositionText));
+        OnPropertyChanged(nameof(ReadingPercentText));
+        BookLibrary.Instance.SaveDebounced();
+    }
+
+    public void SyncContinuousEpubLocation(int chapterIndex, double ratio, string anchorPath, double anchorOffset)
+    {
+        var book = BookLibrary.Instance.CurrentBook;
+        if (book == null || book.Chapters.Count == 0 || book.Format != BookFormat.Epub)
+        {
+            return;
+        }
+
+        var clampedChapter = Math.Clamp(chapterIndex, 0, book.Chapters.Count - 1);
+        book.CurrentChapterIndex = clampedChapter;
+        book.CurrentEpubScrollRatio = double.IsFinite(ratio) ? Math.Clamp(ratio, 0.0, 1.0) : 0.0;
+        book.CurrentEpubAnchorPath = anchorPath ?? "";
+        book.CurrentEpubAnchorOffset = double.IsFinite(anchorOffset) ? anchorOffset : 0.0;
+        SetProgrammaticSelectedChapter(book.Chapters[clampedChapter]);
+        OnPropertyChanged(nameof(ChapterPositionText));
+        OnPropertyChanged(nameof(ReadingPercentText));
+        BookLibrary.Instance.SaveDebounced();
+    }
+
+    private void SetProgrammaticSelectedChapter(BookChapter chapter)
+    {
+        if (ReferenceEquals(SelectedChapter, chapter))
+        {
+            return;
+        }
+
+        IsProgrammaticChapterSelection = true;
+        try
+        {
+            SelectedChapter = chapter;
+        }
+        finally
+        {
+            IsProgrammaticChapterSelection = false;
+        }
+    }
+
+    public bool ConsumeChapterStartAtEnd()
+    {
+        var startAtEnd = _currentChapterStartsAtEnd;
+        _currentChapterStartsAtEnd = false;
+        return startAtEnd;
     }
 
     private void RefreshChapters()

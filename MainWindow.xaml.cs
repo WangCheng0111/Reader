@@ -37,6 +37,7 @@ namespace Reader
 
         public MainWindow()
         {
+            App.MainWindow = this;
             InitializeComponent();
             AppWindow.TitleBar.ButtonBackgroundColor = Microsoft.UI.Colors.Transparent;
             rootGrid.DataContext = ViewModel;

@@ -57,6 +57,12 @@
   <data name="Settings.FontFamily" xml:space="preserve">
     <value>フォント</value>
   </data>
+  <data name="Settings.ContentMargin" xml:space="preserve">
+    <value>左右の余白</value>
+  </data>
+  <data name="Settings.ContinuousReading" xml:space="preserve">
+    <value>連続読書</value>
+  </data>
   <data name="Settings.SectionDesktop" xml:space="preserve">
     <value>デスクトップ</value>
   </data>
