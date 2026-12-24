@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle.Text" xml:space="preserve">
+    <value>你好</value>
+  </data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve">
+    <value>搜索章节</value>
+  </data>
+  <data name="Sidebar.EmptyHint" xml:space="preserve">
+    <value>暂无书籍</value>
+  </data>
+  <data name="Reader.ChapterPosition" xml:space="preserve">
+    <value>第 {0}/{1} 章</value>
+  </data>
+  <data name="Content.EmptyHint" xml:space="preserve">
+    <value>双击此处导入书籍</value>
+  </data>
+  <data name="Import.Parsing" xml:space="preserve">
+    <value>正在解析书籍...</value>
+  </data>
+  <data name="Import.Error" xml:space="preserve">
+    <value>导入失败：{0}</value>
+  </data>
+  <data name="Reader.LoadError" xml:space="preserve">
+    <value>加载失败：{0}</value>
+  </data>
+  <data name="SettingsPanel.Title" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="BooksPanel.Title" xml:space="preserve">
+    <value>书架</value>
+  </data>
+  <data name="BooksPanel.EmptyHint" xml:space="preserve">
+    <value>暂无书籍，可双击内容区导入</value>
+  </data>
+  <data name="Settings.LanguageLabel" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Settings.BodyFontSize" xml:space="preserve">
+    <value>正文字号</value>
+  </data>
+  <data name="Settings.TitleFontSize" xml:space="preserve">
+    <value>标题字号</value>
+  </data>
+  <data name="Settings.FontFamily" xml:space="preserve">
+    <value>字体</value>
+  </data>
+  <data name="Settings.SectionDesktop" xml:space="preserve">
+    <value>桌面</value>
+  </data>
+  <data name="Settings.CategoryGeneral" xml:space="preserve">
+    <value>通用</value>
+  </data>
+  <data name="Settings.CategoryShortcuts" xml:space="preserve">
+    <value>快捷键</value>
+  </data>
+  <data name="Settings.ShortcutsPlaceholder" xml:space="preserve">
+    <value>快捷键设置（开发中）</value>
+  </data>
+  <data name="Common.OK" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="Reader.EpubLoadError" xml:space="preserve">
+    <value>EPUB 章节加载失败</value>
+  </data>
+  <data name="Reader.EpubContentMissing" xml:space="preserve">
+    <value>EPUB 资源目录不存在，请重新导入书籍。</value>
+  </data>
+  <data name="Epub.ErrorInvalidArchive" xml:space="preserve">
+    <value>无法读取 EPUB 文件：文件已损坏或不是有效的 ZIP/EPUB。</value>
+  </data>
+  <data name="Epub.ErrorMissingContainer" xml:space="preserve">
+    <value>EPUB 缺少 META-INF/container.xml。</value>
+  </data>
+  <data name="Epub.ErrorMissingRootfile" xml:space="preserve">
+    <value>EPUB 的 container.xml 中缺少 rootfile。</value>
+  </data>
+  <data name="Epub.ErrorInvalidOpfPath" xml:space="preserve">
+    <value>EPUB 的 OPF 路径无效。</value>
+  </data>
+  <data name="Epub.ErrorMissingOpf" xml:space="preserve">
+    <value>EPUB 缺少 OPF 文件。</value>
+  </data>
+  <data name="Epub.ErrorInvalidXml" xml:space="preserve">
+    <value>EPUB 中的 {0} 解析失败：{1}</value>
+  </data>
+  <data name="Epub.ErrorFixedLayout" xml:space="preserve">
+    <value>暂不支持固定版式（Fixed Layout）EPUB。</value>
+  </data>
+  <data name="Epub.ErrorMissingSpine" xml:space="preserve">
+    <value>EPUB 缺少 spine。</value>
+  </data>
+  <data name="Epub.ErrorEmptySpine" xml:space="preserve">
+    <value>EPUB 缺少有效章节（spine 为空）。</value>
+  </data>
+  <data name="Epub.ErrorTooManyEntries" xml:space="preserve">
+    <value>EPUB 文件条目过多。</value>
+  </data>
+  <data name="Epub.ErrorUnsafePath" xml:space="preserve">
+    <value>EPUB 包含非法路径。</value>
+  </data>
+  <data name="Epub.ErrorTooLarge" xml:space="preserve">
+    <value>EPUB 解压后体积过大。</value>
+  </data>
+  <data name="Epub.ErrorDrm" xml:space="preserve">
+    <value>该 EPUB 受加密/DRM 保护，暂不支持导入。</value>
+  </data>
+</root>

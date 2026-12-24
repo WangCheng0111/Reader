@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle.Text" xml:space="preserve">
+    <value>こんにちは</value>
+  </data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve">
+    <value>章を検索</value>
+  </data>
+  <data name="Sidebar.EmptyHint" xml:space="preserve">
+    <value>書籍がありません</value>
+  </data>
+  <data name="Reader.ChapterPosition" xml:space="preserve">
+    <value>第 {0}/{1} 章</value>
+  </data>
+  <data name="Content.EmptyHint" xml:space="preserve">
+    <value>ここをダブルクリックして書籍をインポート</value>
+  </data>
+  <data name="Import.Parsing" xml:space="preserve">
+    <value>書籍を解析中...</value>
+  </data>
+  <data name="Import.Error" xml:space="preserve">
+    <value>インポートに失敗しました：{0}</value>
+  </data>
+  <data name="Reader.LoadError" xml:space="preserve">
+    <value>読み込みに失敗しました：{0}</value>
+  </data>
+  <data name="SettingsPanel.Title" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="BooksPanel.Title" xml:space="preserve">
+    <value>本棚</value>
+  </data>
+  <data name="BooksPanel.EmptyHint" xml:space="preserve">
+    <value>書籍がありません。コンテンツ領域をダブルクリックしてインポート</value>
+  </data>
+  <data name="Settings.LanguageLabel" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Settings.BodyFontSize" xml:space="preserve">
+    <value>本文の文字サイズ</value>
+  </data>
+  <data name="Settings.TitleFontSize" xml:space="preserve">
+    <value>見出しの文字サイズ</value>
+  </data>
+  <data name="Settings.FontFamily" xml:space="preserve">
+    <value>フォント</value>
+  </data>
+  <data name="Settings.SectionDesktop" xml:space="preserve">
+    <value>デスクトップ</value>
+  </data>
+  <data name="Settings.CategoryGeneral" xml:space="preserve">
+    <value>全般</value>
+  </data>
+  <data name="Settings.CategoryShortcuts" xml:space="preserve">
+    <value>ショートカット</value>
+  </data>
+  <data name="Settings.ShortcutsPlaceholder" xml:space="preserve">
+    <value>ショートカット設定（開発中）</value>
+  </data>
+  <data name="Common.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Reader.EpubLoadError" xml:space="preserve">
+    <value>EPUB 章の読み込みに失敗しました</value>
+  </data>
+  <data name="Reader.EpubContentMissing" xml:space="preserve">
+    <value>EPUB のリソースフォルダーが見つかりません。書籍を再インポートしてください。</value>
+  </data>
+  <data name="Epub.ErrorInvalidArchive" xml:space="preserve">
+    <value>EPUB ファイルを読み込めません。破損しているか、有効な ZIP/EPUB ではありません。</value>
+  </data>
+  <data name="Epub.ErrorMissingContainer" xml:space="preserve">
+    <value>EPUB に META-INF/container.xml がありません。</value>
+  </data>
+  <data name="Epub.ErrorMissingRootfile" xml:space="preserve">
+    <value>EPUB の container.xml に rootfile がありません。</value>
+  </data>
+  <data name="Epub.ErrorInvalidOpfPath" xml:space="preserve">
+    <value>EPUB の OPF パスが無効です。</value>
+  </data>
+  <data name="Epub.ErrorMissingOpf" xml:space="preserve">
+    <value>EPUB に OPF ファイルがありません。</value>
+  </data>
+  <data name="Epub.ErrorInvalidXml" xml:space="preserve">
+    <value>EPUB 内の {0} の解析に失敗しました：{1}</value>
+  </data>
+  <data name="Epub.ErrorFixedLayout" xml:space="preserve">
+    <value>固定レイアウト（Fixed Layout）の EPUB はまだサポートされていません。</value>
+  </data>
+  <data name="Epub.ErrorMissingSpine" xml:space="preserve">
+    <value>EPUB に spine がありません。</value>
+  </data>
+  <data name="Epub.ErrorEmptySpine" xml:space="preserve">
+    <value>EPUB に有効な章がありません（spine が空です）。</value>
+  </data>
+  <data name="Epub.ErrorTooManyEntries" xml:space="preserve">
+    <value>EPUB の項目数が多すぎます。</value>
+  </data>
+  <data name="Epub.ErrorUnsafePath" xml:space="preserve">
+    <value>EPUB に不正なパスが含まれています。</value>
+  </data>
+  <data name="Epub.ErrorTooLarge" xml:space="preserve">
+    <value>EPUB の展開後のサイズが大きすぎます。</value>
+  </data>
+  <data name="Epub.ErrorDrm" xml:space="preserve">
+    <value>この EPUB は暗号化/DRM 保護されているため、まだインポートできません。</value>
+  </data>
+</root>

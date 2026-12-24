@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle.Text" xml:space="preserve">
+    <value>Hello</value>
+  </data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve">
+    <value>Search chapters</value>
+  </data>
+  <data name="Sidebar.EmptyHint" xml:space="preserve">
+    <value>No books yet</value>
+  </data>
+  <data name="Reader.ChapterPosition" xml:space="preserve">
+    <value>Chapter {0}/{1}</value>
+  </data>
+  <data name="Content.EmptyHint" xml:space="preserve">
+    <value>Double-click here to import a book</value>
+  </data>
+  <data name="Import.Parsing" xml:space="preserve">
+    <value>Parsing book...</value>
+  </data>
+  <data name="Import.Error" xml:space="preserve">
+    <value>Import failed: {0}</value>
+  </data>
+  <data name="Reader.LoadError" xml:space="preserve">
+    <value>Failed to load: {0}</value>
+  </data>
+  <data name="SettingsPanel.Title" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="BooksPanel.Title" xml:space="preserve">
+    <value>Library</value>
+  </data>
+  <data name="BooksPanel.EmptyHint" xml:space="preserve">
+    <value>No books yet. Double-click the content area to import.</value>
+  </data>
+  <data name="Settings.LanguageLabel" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Settings.BodyFontSize" xml:space="preserve">
+    <value>Body font size</value>
+  </data>
+  <data name="Settings.TitleFontSize" xml:space="preserve">
+    <value>Title font size</value>
+  </data>
+  <data name="Settings.FontFamily" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="Settings.SectionDesktop" xml:space="preserve">
+    <value>Desktop</value>
+  </data>
+  <data name="Settings.CategoryGeneral" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Settings.CategoryShortcuts" xml:space="preserve">
+    <value>Shortcuts</value>
+  </data>
+  <data name="Settings.ShortcutsPlaceholder" xml:space="preserve">
+    <value>Shortcut settings (coming soon)</value>
+  </data>
+  <data name="Common.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Reader.EpubLoadError" xml:space="preserve">
+    <value>Failed to load the EPUB chapter</value>
+  </data>
+  <data name="Reader.EpubContentMissing" xml:space="preserve">
+    <value>The EPUB resource folder is missing. Please import the book again.</value>
+  </data>
+  <data name="Epub.ErrorInvalidArchive" xml:space="preserve">
+    <value>Unable to read the EPUB file: it is corrupted or not a valid ZIP/EPUB.</value>
+  </data>
+  <data name="Epub.ErrorMissingContainer" xml:space="preserve">
+    <value>The EPUB is missing META-INF/container.xml.</value>
+  </data>
+  <data name="Epub.ErrorMissingRootfile" xml:space="preserve">
+    <value>The EPUB container.xml is missing rootfile.</value>
+  </data>
+  <data name="Epub.ErrorInvalidOpfPath" xml:space="preserve">
+    <value>The EPUB OPF path is invalid.</value>
+  </data>
+  <data name="Epub.ErrorMissingOpf" xml:space="preserve">
+    <value>The EPUB is missing its OPF file.</value>
+  </data>
+  <data name="Epub.ErrorInvalidXml" xml:space="preserve">
+    <value>Failed to parse {0} in the EPUB: {1}</value>
+  </data>
+  <data name="Epub.ErrorFixedLayout" xml:space="preserve">
+    <value>Fixed Layout EPUB is not supported yet.</value>
+  </data>
+  <data name="Epub.ErrorMissingSpine" xml:space="preserve">
+    <value>The EPUB is missing spine.</value>
+  </data>
+  <data name="Epub.ErrorEmptySpine" xml:space="preserve">
+    <value>The EPUB has no readable chapters (empty spine).</value>
+  </data>
+  <data name="Epub.ErrorTooManyEntries" xml:space="preserve">
+    <value>The EPUB contains too many entries.</value>
+  </data>
+  <data name="Epub.ErrorUnsafePath" xml:space="preserve">
+    <value>The EPUB contains an invalid path.</value>
+  </data>
+  <data name="Epub.ErrorTooLarge" xml:space="preserve">
+    <value>The EPUB expands to a file size that is too large.</value>
+  </data>
+  <data name="Epub.ErrorDrm" xml:space="preserve">
+    <value>This EPUB is encrypted/DRM-protected and cannot be imported yet.</value>
+  </data>
+</root>

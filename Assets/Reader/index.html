@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reader</title>
+    <link rel="stylesheet" href="reader.css" />
+</head>
+<body>
+    <div id="reader-root">
+        <article id="reader-content" class="reader-content"></article>
+        <div id="reader-scrollbar" class="reader-scrollbar" aria-hidden="true">
+            <div id="reader-scrollbar-thumb" class="reader-scrollbar-thumb"></div>
+        </div>
+    </div>
+    <iframe id="epub-frame" name="epub-frame" class="epub-frame" sandbox="allow-same-origin allow-scripts" title="EPUB"></iframe>
+    <script src="reader.js"></script>
+</body>
+</html>

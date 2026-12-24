@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Reader (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Reader (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
