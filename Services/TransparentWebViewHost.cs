@@ -200,6 +200,8 @@ public sealed class TransparentWebViewHost : IDisposable
 
     private readonly FrameworkElement _placeholder;
     private readonly Dictionary<CoreCursorType, IntPtr> _cursorCache = new();
+    private ContentFileDropTarget? _contentDropTarget;
+    private bool _dropTargetRegistered;
 
     private IntPtr _childHwnd;
     private CoreWebView2Environment? _environment;
@@ -210,6 +212,7 @@ public sealed class TransparentWebViewHost : IDisposable
     private ContainerVisual? _rootVisual;
     private ContainerVisual? _webViewVisual;
     private IntPtr _dispatcherQueueController;
+    private Microsoft.UI.Windowing.AppWindow? _appWindow;
 
     private Task? _initTask;
     private bool _controllerReady;
@@ -224,6 +227,8 @@ public sealed class TransparentWebViewHost : IDisposable
     private double _lastScale = -1;
 
     private CoreCursorType _cursorType = CoreCursorType.Arrow;
+
+    public event Action<IReadOnlyList<string>>? FilesDropped;
 
     public TransparentWebViewHost(FrameworkElement placeholder)
     {
@@ -298,6 +303,11 @@ public sealed class TransparentWebViewHost : IDisposable
         }
 
         UpdateWebViewBounds(w, h, scale);
+
+        if (!_dropTargetRegistered && OleDropTarget.Register(_childHwnd, _contentDropTarget ??= new ContentFileDropTarget(_childHwnd, files => FilesDropped?.Invoke(files))) == 0)
+        {
+            _dropTargetRegistered = true;
+        }
     }
 
     private async Task InitializeAsync()
@@ -361,11 +371,21 @@ public sealed class TransparentWebViewHost : IDisposable
             _controllerReady = true;
 
             mainWindow.Closed += (_, _) => Dispose();
+            _appWindow = mainWindow.AppWindow;
+            _appWindow.Changed += AppWindow_Changed;
             SyncBounds();
         }
         catch (Exception ex)
         {
             Debug.WriteLine($"透明 WebView2 初始化失败: {ex}");
+        }
+    }
+
+    private void AppWindow_Changed(Microsoft.UI.Windowing.AppWindow sender, Microsoft.UI.Windowing.AppWindowChangedEventArgs args)
+    {
+        if (args.DidPositionChange)
+        {
+            _controller?.NotifyParentWindowPositionChanged();
         }
     }
 
@@ -721,6 +741,12 @@ public sealed class TransparentWebViewHost : IDisposable
             return;
         }
         _disposed = true;
+
+        if (_appWindow != null)
+        {
+            _appWindow.Changed -= AppWindow_Changed;
+            _appWindow = null;
+        }
 
         _placeholder.SizeChanged -= Placeholder_SizeChanged;
         _placeholder.LayoutUpdated -= Placeholder_LayoutUpdated;

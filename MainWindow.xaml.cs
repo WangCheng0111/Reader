@@ -11,6 +11,7 @@ using Reader.ViewModels;
 using Reader.Views;
 using System;
 using System.Numerics;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using Windows.Foundation;
 using Windows.Graphics;
@@ -34,6 +35,7 @@ namespace Reader
         private double _resizeStartWidth;
         private int _overlayPopupVersion;
         private TaskCompletionSource<bool>? _errorDialogCompletion;
+        private readonly NoDropOleTarget _noDropOleTarget = new();
 
         public MainWindow()
         {
@@ -105,6 +107,7 @@ namespace Reader
 
             rootGrid.Loaded += (_, _) =>
             {
+                RegisterNoDropTargets();
                 settingsHost.DataContext = ViewModel.Settings;
                 settingsHost.CloseRequested += (_, _) => ViewModel.CloseSettingsCommand.Execute(null);
                 booksHost.CloseRequested += (_, _) => ViewModel.CloseBooksCommand.Execute(null);
@@ -125,6 +128,7 @@ namespace Reader
                 ScrollToSelectedChapter();
             };
 
+            overlayPopup.Opened += (_, _) => RegisterNoDropTargets();
             Closed += (_, _) => BookLibrary.Instance.Save();
         }
 
@@ -391,6 +395,28 @@ namespace Reader
         private void SearchBox_PointerPressed(object sender, PointerRoutedEventArgs e)
         {
             AnimateBackground(Color.FromArgb(0x00, 0xFF, 0xFF, 0xFF), 80);
+        }
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string className, string? windowTitle);
+        [DllImport("user32.dll")]
+        private static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint pid);
+
+        private void RegisterNoDropTargets()
+        {
+            var mainHwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
+            OleDropTarget.Register(FindWindowEx(mainHwnd, IntPtr.Zero, "Microsoft.UI.Content.DesktopChildSiteBridge", null), _noDropOleTarget);
+
+            var processId = (uint)Environment.ProcessId;
+            IntPtr popup = IntPtr.Zero;
+            while ((popup = FindWindowEx(IntPtr.Zero, popup, "Microsoft.UI.Content.PopupWindowSiteBridge", null)) != IntPtr.Zero)
+            {
+                GetWindowThreadProcessId(popup, out var pid);
+                if (pid == processId)
+                {
+                    OleDropTarget.Register(popup, _noDropOleTarget);
+                }
+            }
         }
 
         private void AppWindow_Changed(AppWindow sender, AppWindowChangedEventArgs args)

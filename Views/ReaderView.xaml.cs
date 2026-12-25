@@ -79,6 +79,7 @@ public sealed partial class ReaderView : UserControl
     {
         InitializeComponent();
         _readerWebHost = new TransparentWebViewHost(readerWebViewHost);
+        _readerWebHost.FilesDropped += OnFilesDropped;
         readerWebViewHost.RegisterPropertyChangedCallback(UIElement.VisibilityProperty, ReaderWebViewHost_VisibilityChanged);
         Loaded += ReaderView_Loaded;
 
@@ -3085,6 +3086,28 @@ public sealed partial class ReaderView : UserControl
             }
         }
         return builder.ToString();
+    }
+
+    private async void OnFilesDropped(IReadOnlyList<string> files)
+    {
+        if (VM is not { } vm || vm.IsImporting) return;
+
+        vm.IsImporting = true;
+        try
+        {
+            foreach (var path in files)
+            {
+                var error = await BookImporter.ImportAsync(path);
+                if (error != null)
+                {
+                    await ImportErrorDialog.ShowAsync(error);
+                }
+            }
+        }
+        finally
+        {
+            vm.IsImporting = false;
+        }
     }
 
     private async void ContentEmptyHint_DoubleTapped(object sender, DoubleTappedRoutedEventArgs e)
